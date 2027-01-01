@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1628">
+<meta name="description" content="Sample TUI templates for the projects command on brianfu.me. Pick a style.">
+<meta name="robots" content="noindex">
+<title>projects — style samples · brianfu.me</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+<link rel="stylesheet" href="css/projects-samples.css">
+</head>
+<body>
+<div class="ps-shell">
+  <header class="ps-head">
+    <p class="ps-prompt"><span class="ps-user">user@brianfu.me</span>:~$ <span class="ps-cmd">projects</span> <span class="ps-flag">--style=</span><span class="ps-active" id="ps-active-name">ls</span></p>
+    <h1>Pick a <em>projects</em> style</h1>
+    <p class="ps-sub">Six templates, one dataset (<code>projects.json</code>, 6 archived entries). Same links, same text — only the display changes. Use the phone toggle to preview the mobile layout on desktop.</p>
+  </header>
+
+  <div class="ps-controls" role="group" aria-label="Project style">
+    <div class="ps-tabs" id="ps-tabs" role="tablist" aria-label="Style templates"></div>
+    <label class="ps-search">
+      <span class="ps-sr">Filter projects</span>
+      <input id="ps-filter" type="search" placeholder="filter…" autocomplete="off" aria-label="Filter projects">
+    </label>
+    <button type="button" id="ps-all" aria-pressed="false">show all</button>
+    <button type="button" id="ps-phone" aria-pressed="false">phone 390px</button>
+  </div>
+
+  <main id="ps-stage" aria-live="polite"></main>
+
+  <footer class="ps-foot">
+    <p><a href="./">← back to terminal</a> · <code>projects --archive</code> on the live site renders the current grid. Nothing here is live until a style is picked and ported into <code>js/projects.js</code>.</p>
+  </footer>
+</div>
+<script src="js/projects-samples.js"></script>
+</body>
+</html>
