@@ -4,11 +4,12 @@
 
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow">
     <style>
         body {
-            padding: 100px;
-            width: 1000px;
+            padding: 16px;
+            max-width: 1000px;
             margin: auto;
             text-align: left;
             font-weight: 300;
@@ -22,7 +23,9 @@
         h4 {
             font-family: 'Source Sans Pro', sans-serif;
         }
+        img { max-width: 100%; height: auto; }
     </style>
+    <link rel="stylesheet" href="../css/terminal.css">
     <title>CS 184 Rasterizer</title>
 
 </head>
@@ -30,8 +33,9 @@
 
 <body>
 
-    <h3 align="middle">CS 184: Computer Graphics and Imaging, Spring 2020</h3>
     <h1>Project 1: Rasterizer</h1>
+    <h3 align="middle">CS 184: Computer Graphics and Imaging, Spring 2020</h3>
+    
     <h2 align="middle">Brian Fu, CS184</h2>
 
     <br><br>
@@ -63,11 +67,10 @@
             it is inside a triangle or not. I then colored the pixels that are inside the triangle. </p>
 
         <div align="middle">
-            <img src="./assets/t1-2.png" align="middle" width="600px" alt="Part 1: Rasterizing single-color triangles — rendered triangles showing floating pixels caused by a low sampling rate">
-            <figcaption align="middle">Rendering triangles. <br>
+            <figure><img src="./assets/t1-2.png" align="middle" width="600px" alt="Part 1: Rasterizing single-color triangles — rendered triangles showing floating pixels caused by a low sampling rate"><figcaption align="middle">Rendering triangles. <br>
                 Note that there are floating pixels due to low sampling rate even though the triangles are
                 continuous in the svg file. <br>
-                This is fixed in Part 2 </figcaption>
+                This is fixed in Part 2 </figcaption></figure>
         </div>
 
 
@@ -85,16 +88,13 @@
                 <tbody>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/t1-2.png" width="400px" alt="Part 2: Antialiasing triangles — Sample Rate: 1">
-                            <figcaption align="middle">Sample Rate: 1</figcaption>
+                            <figure><img loading="lazy" src="./assets/t1-2.png" width="400px" alt="Part 2: Antialiasing triangles — Sample Rate: 1"><figcaption align="middle">Sample Rate: 1</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/t2-2.png" width="400px" alt="Part 2: Antialiasing triangles — Sample Rate: 4">
-                            <figcaption align="middle">Sample Rate: 4</figcaption>
+                            <figure><img loading="lazy" src="./assets/t2-2.png" width="400px" alt="Part 2: Antialiasing triangles — Sample Rate: 4"><figcaption align="middle">Sample Rate: 4</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/t2-3.png" width="400px" alt="Part 2: Antialiasing triangles — Sample Rate: 16">
-                            <figcaption align="middle">Sample Rate: 16</figcaption>
+                            <figure><img loading="lazy" src="./assets/t2-3.png" width="400px" alt="Part 2: Antialiasing triangles — Sample Rate: 16"><figcaption align="middle">Sample Rate: 16</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -102,7 +102,7 @@
         </div>
 
         <p>In order to implement this, I added a supersample buffer to the triangle rasterization process.
-            This buffer is a one-dimentional vector of size: <code> width * height * sample_rate</code> so
+            This buffer is a one-dimensional vector of size: <code> width * height * sample_rate</code> so
             that the supersamples in pixel <code>(x, y)</code> can be found at indicies
             <code> (y * width + x) * sample_rate + s  </code> where s is the index of each supersample within
             each pixel. After every triangle has been sampled, every super sample index within each pixel is
@@ -120,12 +120,10 @@
                 <tbody>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/t3-1.png" width="400px" alt="Part 3: Transforms — robot">
-                            <figcaption align="middle">robot</figcaption>
+                            <figure><img loading="lazy" src="./assets/t3-1.png" width="400px" alt="Part 3: Transforms — robot"><figcaption align="middle">robot</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/t3-2.png" width="400px" alt="Part 3: Transforms — robot pop a squat">
-                            <figcaption align="middle">robot pop a squat</figcaption>
+                            <figure><img loading="lazy" src="./assets/t3-2.png" width="400px" alt="Part 3: Transforms — robot pop a squat"><figcaption align="middle">robot pop a squat</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -145,18 +143,16 @@
         </p>
 
         <div align="middle">
-            <img loading="lazy" src="./assets/t4-1.png" width="400px" alt="Part 4: Barycentric coordinates — triangle with colors interpolated from its three vertices">
-            <figcaption align="middle">Pixels closest to each vertex represent that color strongest. Pixels
+            <figure><img loading="lazy" src="./assets/t4-1.png" width="400px" alt="Part 4: Barycentric coordinates — triangle with colors interpolated from its three vertices"><figcaption align="middle">Pixels closest to each vertex represent that color strongest. Pixels
                 in the middle are the average of the colors of the vertices due to their distance.
-            </figcaption>
+            </figcaption></figure>
         </div>
 
         <p>We can sequence a number of triangles into a circle with similar border colors to generate a
             smooth gradient. </p>
 
         <div align="middle">
-            <img loading="lazy" src="./assets/t4-2.png" width="400px" alt="Part 4: Barycentric coordinates — Circle">
-            <figcaption align="middle">Circle</figcaption>
+            <figure><img loading="lazy" src="./assets/t4-2.png" width="400px" alt="Part 4: Barycentric coordinates — Circle"><figcaption align="middle">Circle</figcaption></figure>
         </div>
 
         <h3 align="middle">Part 5: "Pixel sampling" for texture mapping</h3>
@@ -177,22 +173,18 @@
                 <tbody>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/t5-1.png" width="400px" alt="Part 5: &quot;Pixel sampling&quot; for texture mapping — Sample Nearest, 1 sample/pixel">
-                            <figcaption align="middle">Sample Nearest, 1 sample/pixel</figcaption>
+                            <figure><img loading="lazy" src="./assets/t5-1.png" width="400px" alt="Part 5: &quot;Pixel sampling&quot; for texture mapping — Sample Nearest, 1 sample/pixel"><figcaption align="middle">Sample Nearest, 1 sample/pixel</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/t5-2.png" width="400px" alt="Part 5: &quot;Pixel sampling&quot; for texture mapping — Sample Nearest, 16 samples/pixel">
-                            <figcaption align="middle">Sample Nearest, 16 samples/pixel</figcaption>
+                            <figure><img loading="lazy" src="./assets/t5-2.png" width="400px" alt="Part 5: &quot;Pixel sampling&quot; for texture mapping — Sample Nearest, 16 samples/pixel"><figcaption align="middle">Sample Nearest, 16 samples/pixel</figcaption></figure>
                         </td>
                     </tr>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/t5-3.png" width="400px" alt="Part 5: &quot;Pixel sampling&quot; for texture mapping — Sample Bilinear, 1 sample/pixel">
-                            <figcaption align="middle">Sample Bilinear, 1 sample/pixel</figcaption>
+                            <figure><img loading="lazy" src="./assets/t5-3.png" width="400px" alt="Part 5: &quot;Pixel sampling&quot; for texture mapping — Sample Bilinear, 1 sample/pixel"><figcaption align="middle">Sample Bilinear, 1 sample/pixel</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/t5-4.png" width="400px" alt="Part 5: &quot;Pixel sampling&quot; for texture mapping — Sample Bilinear, 16 samples/pixel">
-                            <figcaption align="middle">Sample Bilinear, 16 samples/pixel</figcaption>
+                            <figure><img loading="lazy" src="./assets/t5-4.png" width="400px" alt="Part 5: &quot;Pixel sampling&quot; for texture mapping — Sample Bilinear, 16 samples/pixel"><figcaption align="middle">Sample Bilinear, 16 samples/pixel</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -231,22 +223,18 @@
                 <tbody>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/t6-1.png" width="400px" alt="Part 6: &quot;Level sampling&quot; with mipmaps for texture mapping — Level Zero, Sample Nearest">
-                            <figcaption align="middle">Level Zero, Sample Nearest</figcaption>
+                            <figure><img loading="lazy" src="./assets/t6-1.png" width="400px" alt="Part 6: &quot;Level sampling&quot; with mipmaps for texture mapping — Level Zero, Sample Nearest"><figcaption align="middle">Level Zero, Sample Nearest</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/t6-2.png" width="400px" alt="Part 6: &quot;Level sampling&quot; with mipmaps for texture mapping — Level Zero, Sample Bilinear">
-                            <figcaption align="middle">Level Zero, Sample Bilinear</figcaption>
+                            <figure><img loading="lazy" src="./assets/t6-2.png" width="400px" alt="Part 6: &quot;Level sampling&quot; with mipmaps for texture mapping — Level Zero, Sample Bilinear"><figcaption align="middle">Level Zero, Sample Bilinear</figcaption></figure>
                         </td>
                     </tr>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/t6-3.png" width="400px" alt="Part 6: &quot;Level sampling&quot; with mipmaps for texture mapping — Nearest Level, Sample Nearest">
-                            <figcaption align="middle">Nearest Level, Sample Nearest</figcaption>
+                            <figure><img loading="lazy" src="./assets/t6-3.png" width="400px" alt="Part 6: &quot;Level sampling&quot; with mipmaps for texture mapping — Nearest Level, Sample Nearest"><figcaption align="middle">Nearest Level, Sample Nearest</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/t6-4.png" width="400px" alt="Part 6: &quot;Level sampling&quot; with mipmaps for texture mapping — Sample Bilinear, Sample Bilinear">
-                            <figcaption align="middle">Sample Bilinear, Sample Bilinear</figcaption>
+                            <figure><img loading="lazy" src="./assets/t6-4.png" width="400px" alt="Part 6: &quot;Level sampling&quot; with mipmaps for texture mapping — Sample Bilinear, Sample Bilinear"><figcaption align="middle">Sample Bilinear, Sample Bilinear</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -259,8 +247,9 @@
     </div>
 
 
-    <h3 align="middle">CS 184: Computer Graphics and Imaging, Spring 2020</h3>
     <h1>Project 2: Mesh Editor</h1>
+    <h3 align="middle">CS 184: Computer Graphics and Imaging, Spring 2020</h3>
+    
     <h2 align="middle">Brian Fu, CS184</h2>
 
     <div>
@@ -270,7 +259,7 @@
         </div>
 
         <h2 align="middle">Overview</h2>
-        <p>This project is a three dimentional mesh rendering engine. It renders three dimensional objects
+        <p>This project is a three dimensional mesh rendering engine. It renders three dimensional objects
             using Bezier surfaces and uses loop subdivision to smooth surfaces. Each 3-D model is built up
             from control points that determine the points along a Bezier surface that combine to form a
             Bezier plane. The planes are then smoothed by splitting their component triangles into sub-planes
@@ -297,39 +286,31 @@
                 <tbody>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/pt1-1.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 6 control points">
-                            <figcaption align="middle">6 control points</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt1-1.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 6 control points"><figcaption align="middle">6 control points</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt1-2.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 5 control points">
-                            <figcaption align="middle">5 control points</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt1-2.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 5 control points"><figcaption align="middle">5 control points</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt1-3.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 4 control points">
-                            <figcaption align="middle">4 control points</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt1-3.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 4 control points"><figcaption align="middle">4 control points</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt1-4.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 3 control points">
-                            <figcaption align="middle">3 control points</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt1-4.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 3 control points"><figcaption align="middle">3 control points</figcaption></figure>
                         </td>
                     </tr>
 
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/pt1-5.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 2 control points">
-                            <figcaption align="middle">2 control points</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt1-5.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 2 control points"><figcaption align="middle">2 control points</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt1-6.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 1 control point">
-                            <figcaption align="middle">1 control point</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt1-6.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — 1 control point"><figcaption align="middle">1 control point</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt1-7.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — Curve following points">
-                            <figcaption align="middle">Curve following points</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt1-7.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — Curve following points"><figcaption align="middle">Curve following points</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt1-8.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — another point down the line">
-                            <figcaption align="middle">another point down the line</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt1-8.png" width="200px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — another point down the line"><figcaption align="middle">another point down the line</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -337,8 +318,7 @@
         </div>
         <br>
         <div align="middle">
-            <img loading="lazy" src="./assets/pt1-9.png" align="middle" width="400px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — A different Bezier Curve">
-            <figcaption align="middle">A different Bezier Curve</figcaption>
+            <figure><img loading="lazy" src="./assets/pt1-9.png" align="middle" width="400px" alt="Part 1: Bezier curves with 1D de Casteljau subdivision — A different Bezier Curve"><figcaption align="middle">A different Bezier Curve</figcaption></figure>
         </div>
 
 
@@ -352,8 +332,7 @@
             parameter <code> v </code>.
         </p>
         <div align="middle">
-            <img loading="lazy" src="./assets/pt2-1.png" align="middle" width="400px" alt="Part 2: Bezier surfaces with separable 1D de Casteljau subdivision — Teapot made from Bezier surfaces">
-            <figcaption align="middle">Teapot made from Bezier surfaces</figcaption>
+            <figure><img loading="lazy" src="./assets/pt2-1.png" align="middle" width="400px" alt="Part 2: Bezier surfaces with separable 1D de Casteljau subdivision — Teapot made from Bezier surfaces"><figcaption align="middle">Teapot made from Bezier surfaces</figcaption></figure>
         </div>
 
 
@@ -372,12 +351,10 @@
                 <tbody>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/pt3-1.png" width="500px" alt="Part 3: Average normals for half-edge meshes — Triangle Shading">
-                            <figcaption align="middle">Triangle Shading</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt3-1.png" width="500px" alt="Part 3: Average normals for half-edge meshes — Triangle Shading"><figcaption align="middle">Triangle Shading</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt3-2.png" width="500px" alt="Part 3: Average normals for half-edge meshes — Pixel Shading">
-                            <figcaption align="middle">Pixel Shading</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt3-2.png" width="500px" alt="Part 3: Average normals for half-edge meshes — Pixel Shading"><figcaption align="middle">Pixel Shading</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -397,8 +374,7 @@
         </p>
 
         <div align="middle">
-            <img loading="lazy" src="./assets/pt4-3.png" align="middle" width="700px" alt="Part 4: Half-edge flip — Pointer labels">
-            <figcaption align="middle">Pointer labels</figcaption>
+            <figure><img loading="lazy" src="./assets/pt4-3.png" align="middle" width="700px" alt="Part 4: Half-edge flip — Pointer labels"><figcaption align="middle">Pointer labels</figcaption></figure>
         </div>
         <br>
         <div align="middle">
@@ -406,12 +382,10 @@
                 <tbody>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/pt4-1.png" width="500px" alt="Part 4: Half-edge flip — Before flip">
-                            <figcaption align="middle">Before flip</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt4-1.png" width="500px" alt="Part 4: Half-edge flip — Before flip"><figcaption align="middle">Before flip</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt4-2.png" width="500px" alt="Part 4: Half-edge flip — After flip">
-                            <figcaption align="middle">After flip</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt4-2.png" width="500px" alt="Part 4: Half-edge flip — After flip"><figcaption align="middle">After flip</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -434,16 +408,13 @@
                 <tbody>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/pt4-1.png" width="350px" alt="Part 5: Half-edge split — Before split">
-                            <figcaption align="middle">Before split</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt4-1.png" width="350px" alt="Part 5: Half-edge split — Before split"><figcaption align="middle">Before split</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt5-2.png" width="350px" alt="Part 5: Half-edge split — After split">
-                            <figcaption align="middle">After split</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt5-2.png" width="350px" alt="Part 5: Half-edge split — After split"><figcaption align="middle">After split</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt5-3.png" width="350px" alt="Part 5: Half-edge split — After multiple flips and splits">
-                            <figcaption align="middle">After multiple flips and splits</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt5-3.png" width="350px" alt="Part 5: Half-edge split — After multiple flips and splits"><figcaption align="middle">After multiple flips and splits</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -468,23 +439,19 @@
                 <tbody>
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/pt6-1.png" width="350px" alt="Part 6: Loop subdivision for mesh upsampling — Original Cube">
-                            <figcaption align="middle">Original Cube</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt6-1.png" width="350px" alt="Part 6: Loop subdivision for mesh upsampling — Original Cube"><figcaption align="middle">Original Cube</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt6-2.png" width="350px" alt="Part 6: Loop subdivision for mesh upsampling — After upsample">
-                            <figcaption align="middle">After upsample</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt6-2.png" width="350px" alt="Part 6: Loop subdivision for mesh upsampling — After upsample"><figcaption align="middle">After upsample</figcaption></figure>
                         </td>
                     </tr>
 
                     <tr>
                         <td>
-                            <img loading="lazy" src="./assets/pt6-3.png" width="350px" alt="Part 6: Loop subdivision for mesh upsampling — Cube pre-split">
-                            <figcaption align="middle">Cube pre-split</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt6-3.png" width="350px" alt="Part 6: Loop subdivision for mesh upsampling — Cube pre-split"><figcaption align="middle">Cube pre-split</figcaption></figure>
                         </td>
                         <td>
-                            <img loading="lazy" src="./assets/pt6-4.png" width="350px" alt="Part 6: Loop subdivision for mesh upsampling — Upsample after splits">
-                            <figcaption align="middle">Upsample after splits</figcaption>
+                            <figure><img loading="lazy" src="./assets/pt6-4.png" width="350px" alt="Part 6: Loop subdivision for mesh upsampling — Upsample after splits"><figcaption align="middle">Upsample after splits</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -492,7 +459,7 @@
         </div>
 
         <p>
-            In the first two images, when the cube is upsampled, it becomes lopsided and asymetrical.
+            In the first two images, when the cube is upsampled, it becomes lopsided and asymmetrical.
             However, by pre-splitting each face, the loop subdivision is symmetrical across each face thus
             making the end result symmetrical as well.
         </p>
@@ -517,22 +484,18 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_mf_au_a0.5.png" width="480px" alt="Various α levels — CBdragon_microfacet_au: α = 0.5">
-                            <figcaption align="middle">CBdragon_microfacet_au: α = 0.5</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_mf_au_a0.5.png" width="480px" alt="Various α levels — CBdragon_microfacet_au: α = 0.5"><figcaption align="middle">CBdragon_microfacet_au: α = 0.5</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_mf_au_a0.25.png" width="480px" alt="Various α levels — CBdragon_microfacet_au: α = 0.25">
-                            <figcaption align="middle">CBdragon_microfacet_au: α = 0.25</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_mf_au_a0.25.png" width="480px" alt="Various α levels — CBdragon_microfacet_au: α = 0.25"><figcaption align="middle">CBdragon_microfacet_au: α = 0.25</figcaption></figure>
                         </td>
                     </tr>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_mf_au_a0.05.png" width="480px" alt="Various α levels — CBdragon_microfacet_au: α = 0.05">
-                            <figcaption align="middle">CBdragon_microfacet_au: α = 0.05</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_mf_au_a0.05.png" width="480px" alt="Various α levels — CBdragon_microfacet_au: α = 0.05"><figcaption align="middle">CBdragon_microfacet_au: α = 0.05</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_mf_au_a0.005.png" width="480px" alt="Various α levels — CBdragon_microfacet_au: α = 0.005">
-                            <figcaption align="middle">CBdragon_microfacet_au: α = 0.005</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_mf_au_a0.005.png" width="480px" alt="Various α levels — CBdragon_microfacet_au: α = 0.005"><figcaption align="middle">CBdragon_microfacet_au: α = 0.005</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -552,12 +515,10 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBbunny_mf_cu_h.png" width="480px" alt="Hemisphere vs Importance Sampling — Hemisphere Sampling">
-                            <figcaption align="middle">Hemisphere Sampling</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBbunny_mf_cu_h.png" width="480px" alt="Hemisphere vs Importance Sampling — Hemisphere Sampling"><figcaption align="middle">Hemisphere Sampling</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBbunny_mf_cu.png" width="480px" alt="Hemisphere vs Importance Sampling — Importance Sampling">
-                            <figcaption align="middle">Importance Sampling</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBbunny_mf_cu.png" width="480px" alt="Hemisphere vs Importance Sampling — Importance Sampling"><figcaption align="middle">Importance Sampling</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -575,8 +536,7 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBbunny_mf_BFO.png" width="480px" alt="Different Conductor Materials — Bismuth Ferrite Bunny!">
-                            <figcaption align="middle">Bismuth Ferrite Bunny!</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBbunny_mf_BFO.png" width="480px" alt="Different Conductor Materials — Bismuth Ferrite Bunny!"><figcaption align="middle">Bismuth Ferrite Bunny!</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -598,22 +558,18 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_microfacet_au_fd_1.57.png" width="480px" alt="Focal Length Stack — CBdragon_microfacet_au: Focal Length = 1.57">
-                            <figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.57</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_microfacet_au_fd_1.57.png" width="480px" alt="Focal Length Stack — CBdragon_microfacet_au: Focal Length = 1.57"><figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.57</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_microfacet_au_fd_1.67.png" width="480px" alt="Focal Length Stack — CBdragon_microfacet_au: Focal Length = 1.67">
-                            <figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.67</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_microfacet_au_fd_1.67.png" width="480px" alt="Focal Length Stack — CBdragon_microfacet_au: Focal Length = 1.67"><figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.67</figcaption></figure>
                         </td>
                     </tr>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_microfacet_au_fd_1.97.png" width="480px" alt="Focal Length Stack — CBdragon_microfacet_au: Focal Length = 1.97">
-                            <figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.97</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_microfacet_au_fd_1.97.png" width="480px" alt="Focal Length Stack — CBdragon_microfacet_au: Focal Length = 1.97"><figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.97</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_microfacet_au_fd_2.17.png" width="480px" alt="Focal Length Stack — CBdragon_microfacet_au: Focal Length = 2.17">
-                            <figcaption align="middle">CBdragon_microfacet_au: Focal Length = 2.17</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_microfacet_au_fd_2.17.png" width="480px" alt="Focal Length Stack — CBdragon_microfacet_au: Focal Length = 2.17"><figcaption align="middle">CBdragon_microfacet_au: Focal Length = 2.17</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -626,22 +582,18 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_microfacet_au_ap_0.0.png" width="480px" alt="Gold dragon rendered with lens radius 0.0">
-                            <figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.57</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_microfacet_au_ap_0.0.png" width="480px" alt="Gold dragon rendered with lens radius 0.0"><figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.57</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_microfacet_au_ap_0.05.png" width="480px" alt="Gold dragon rendered with lens radius 0.05">
-                            <figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.67</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_microfacet_au_ap_0.05.png" width="480px" alt="Gold dragon rendered with lens radius 0.05"><figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.67</figcaption></figure>
                         </td>
                     </tr>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_microfacet_au_ap_0.1.png" width="480px" alt="Gold dragon rendered with lens radius 0.1">
-                            <figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.97</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_microfacet_au_ap_0.1.png" width="480px" alt="Gold dragon rendered with lens radius 0.1"><figcaption align="middle">CBdragon_microfacet_au: Focal Length = 1.97</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/CBdragon_microfacet_au_ap_0.15.png" width="480px" alt="Gold dragon rendered with lens radius 0.15">
-                            <figcaption align="middle">CBdragon_microfacet_au: Focal Length = 2.17</figcaption>
+                            <figure><img loading="lazy" src="./assets/CBdragon_microfacet_au_ap_0.15.png" width="480px" alt="Gold dragon rendered with lens radius 0.15"><figcaption align="middle">CBdragon_microfacet_au: Focal Length = 2.17</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -654,8 +606,9 @@
 
 
 
-    <h3 align="middle">CS 184: Computer Graphics and Imaging, Spring 2020</h3>
     <h1>Project 4: Cloth Simulator</h1>
+    <h3 align="middle">CS 184: Computer Graphics and Imaging, Spring 2020</h3>
+    
     <h2 align="middle">Brian Fu, CS184</h2>
 
     <br><br>
@@ -671,8 +624,7 @@
         <h2 align="middle">Part I: Masses and springs</h2>
 
         <div align="center">
-            <img loading="lazy" src="./assets/part1-1.png" width="480px" alt="Part I: Masses and springs — Structure of masses and springs">
-            <figcaption align="middle">Structure of masses and springs</figcaption>
+            <figure><img loading="lazy" src="./assets/part1-1.png" width="480px" alt="Part I: Masses and springs — Structure of masses and springs"><figcaption align="middle">Structure of masses and springs</figcaption></figure>
         </div>
 
         <h3 align="middle">Various constraints</h3>
@@ -681,16 +633,13 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part1-2-shearing.png" width="300px" alt="Various constraints — Without Shearing constraints">
-                            <figcaption align="middle">Without Shearing constraints</figcaption>
+                            <figure><img loading="lazy" src="./assets/part1-2-shearing.png" width="300px" alt="Various constraints — Without Shearing constraints"><figcaption align="middle">Without Shearing constraints</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part1-2-structbending.png" width="300px" alt="Various constraints — With only shearing constraints">
-                            <figcaption align="middle">With only shearing constraints</figcaption>
+                            <figure><img loading="lazy" src="./assets/part1-2-structbending.png" width="300px" alt="Various constraints — With only shearing constraints"><figcaption align="middle">With only shearing constraints</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part1-1.png" width="300px" alt="Various constraints — With All constraints">
-                            <figcaption align="middle">With All constraints</figcaption>
+                            <figure><img loading="lazy" src="./assets/part1-1.png" width="300px" alt="Various constraints — With All constraints"><figcaption align="middle">With All constraints</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -710,12 +659,10 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part2-ks-low.png" width="300px" alt="Low spring constant">
-                            <figcaption align="middle">Low spring constant</figcaption>
+                            <figure><img loading="lazy" src="./assets/part2-ks-low.png" width="300px" alt="Low spring constant"><figcaption align="middle">Low spring constant</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part2-1ks.png" width="300px" alt="High spring constant">
-                            <figcaption align="middle">High spring constant</figcaption>
+                            <figure><img loading="lazy" src="./assets/part2-1ks.png" width="300px" alt="High spring constant"><figcaption align="middle">High spring constant</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -733,12 +680,10 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part2-2densitylow.png" width="300px" alt="Low Density">
-                            <figcaption align="middle">Low Density</figcaption>
+                            <figure><img loading="lazy" src="./assets/part2-2densitylow.png" width="300px" alt="Low Density"><figcaption align="middle">Low Density</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part2-2densityhigh.png" width="300px" alt="High Density">
-                            <figcaption align="middle">High Density</figcaption>
+                            <figure><img loading="lazy" src="./assets/part2-2densityhigh.png" width="300px" alt="High Density"><figcaption align="middle">High Density</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -756,13 +701,11 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part2-3dampinglow.png" width="300px" alt="Low Damping: cloth swings past equilibrium">
-                            <figcaption align="middle">Low Damping: cloth swings past equilibrium</figcaption>
+                            <figure><img loading="lazy" src="./assets/part2-3dampinglow.png" width="300px" alt="Low Damping: cloth swings past equilibrium"><figcaption align="middle">Low Damping: cloth swings past equilibrium</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part2-3dampinghigh.png" width="300px" alt="High Damping: cloth takes long time to reach equilibrium">
-                            <figcaption align="middle">High Damping: cloth takes long time to reach equilibrium
-                            </figcaption>
+                            <figure><img loading="lazy" src="./assets/part2-3dampinghigh.png" width="300px" alt="High Damping: cloth takes long time to reach equilibrium"><figcaption align="middle">High Damping: cloth takes long time to reach equilibrium
+                            </figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -770,8 +713,7 @@
         </div>
         <h4 align="middle">Pinned 4</h4>
         <div align="center">
-            <img loading="lazy" src="./assets/part2-4.png" width="480px" alt="Pinned 4 — Default Settings">
-            <figcaption align="middle">Default Settings</figcaption>
+            <figure><img loading="lazy" src="./assets/part2-4.png" width="480px" alt="Pinned 4 — Default Settings"><figcaption align="middle">Default Settings</figcaption></figure>
         </div>
 
         <h2 align="middle">Part III: Handling collisions with other objects</h2>
@@ -782,16 +724,13 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part3-1ks500.png" width="300px" alt="Various Spring Constants — ks = 500">
-                            <figcaption align="middle">ks = 500</figcaption>
+                            <figure><img loading="lazy" src="./assets/part3-1ks500.png" width="300px" alt="Various Spring Constants — ks = 500"><figcaption align="middle">ks = 500</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part3-1ks5000.png" width="300px" alt="Various Spring Constants — ks = 5,000">
-                            <figcaption align="middle">ks = 5,000</figcaption>
+                            <figure><img loading="lazy" src="./assets/part3-1ks5000.png" width="300px" alt="Various Spring Constants — ks = 5,000"><figcaption align="middle">ks = 5,000</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part3-1ks50000.png" width="300px" alt="Various Spring Constants — ks = 50,000">
-                            <figcaption align="middle">ks = 50,000</figcaption>
+                            <figure><img loading="lazy" src="./assets/part3-1ks50000.png" width="300px" alt="Various Spring Constants — ks = 50,000"><figcaption align="middle">ks = 50,000</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -807,8 +746,7 @@
 
         <h4 align="middle">Plane Collision</h4>
         <div align="center">
-            <img loading="lazy" src="./assets/part3-2.png" width="480px" alt="Plane Collision — Textured cloth lying on a flat plane">
-            <figcaption align="middle">Textured cloth lying on a flat plane</figcaption>
+            <figure><img loading="lazy" src="./assets/part3-2.png" width="480px" alt="Plane Collision — Textured cloth lying on a flat plane"><figcaption align="middle">Textured cloth lying on a flat plane</figcaption></figure>
         </div>
 
 
@@ -857,8 +795,7 @@
             than the repulsing force of the cloth.
         </p>
         <div align="center">
-            <img loading="lazy" src="./assets/part4-2densityhigh.png" width="480px" alt="Part IV: Handling self-collisions — High Density clipping">
-            <figcaption align="middle">High Density clipping</figcaption>
+            <figure><img loading="lazy" src="./assets/part4-2densityhigh.png" width="480px" alt="Part IV: Handling self-collisions — High Density clipping"><figcaption align="middle">High Density clipping</figcaption></figure>
         </div>
 
 
@@ -889,22 +826,18 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part5-2amb.png" width="300px" alt="Blinn-Phong shading parts — Ambient Filter">
-                            <figcaption align="middle">Ambient Filter</figcaption>
+                            <figure><img loading="lazy" src="./assets/part5-2amb.png" width="300px" alt="Blinn-Phong shading parts — Ambient Filter"><figcaption align="middle">Ambient Filter</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part5-2dif.png" width="300px" alt="Blinn-Phong shading parts — Diffuse Filter">
-                            <figcaption align="middle">Diffuse Filter</figcaption>
+                            <figure><img loading="lazy" src="./assets/part5-2dif.png" width="300px" alt="Blinn-Phong shading parts — Diffuse Filter"><figcaption align="middle">Diffuse Filter</figcaption></figure>
                         </td>
                     </tr>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part5-2spec.png" width="300px" alt="Blinn-Phong shading parts — Specular Filter">
-                            <figcaption align="middle">Specular Filter</figcaption>
+                            <figure><img loading="lazy" src="./assets/part5-2spec.png" width="300px" alt="Blinn-Phong shading parts — Specular Filter"><figcaption align="middle">Specular Filter</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part5-2-all.png" width="300px" alt="Blinn-Phong shading parts — All Together">
-                            <figcaption align="middle">All Together</figcaption>
+                            <figure><img loading="lazy" src="./assets/part5-2-all.png" width="300px" alt="Blinn-Phong shading parts — All Together"><figcaption align="middle">All Together</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -969,12 +902,10 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part5-4-coarse.png" width="480px" alt="Coarseness: 16">
-                            <figcaption align="middle">Coarseness: 16</figcaption>
+                            <figure><img loading="lazy" src="./assets/part5-4-coarse.png" width="480px" alt="Coarseness: 16"><figcaption align="middle">Coarseness: 16</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part5-4-fine.png" width="480px" alt="Coarseness: 128">
-                            <figcaption align="middle">Coarseness: 128</figcaption>
+                            <figure><img loading="lazy" src="./assets/part5-4-fine.png" width="480px" alt="Coarseness: 128"><figcaption align="middle">Coarseness: 128</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -987,12 +918,10 @@
                 <tbody>
                     <tr>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part5-5-cloth.png" width="480px" alt="Mirror Shading — Cloth">
-                            <figcaption align="middle">Cloth</figcaption>
+                            <figure><img loading="lazy" src="./assets/part5-5-cloth.png" width="480px" alt="Mirror Shading — Cloth"><figcaption align="middle">Cloth</figcaption></figure>
                         </td>
                         <td align="middle">
-                            <img loading="lazy" src="./assets/part-5-5-sphere.png" width="480px" alt="Mirror Shading — Sphere">
-                            <figcaption align="middle">Sphere</figcaption>
+                            <figure><img loading="lazy" src="./assets/part-5-5-sphere.png" width="480px" alt="Mirror Shading — Sphere"><figcaption align="middle">Sphere</figcaption></figure>
                         </td>
                     </tr>
                 </tbody>
@@ -1011,8 +940,9 @@
     <main class="content-wrapper">
         <header class="white-text-container section-container">
             <div class="text-center">
-                <h3>CS 184: Computer Graphics and Imaging, Spring 2020</h3>
                 <h1>Final Project: Point Cloud to Mesh</h1>
+                <h3>CS 184: Computer Graphics and Imaging, Spring 2020</h3>
+                
                 <p>Jordan Knox, Brian Fu, Mickey Matiss, Kendall Choy</p>
             </div>
         </header>
@@ -1030,11 +960,11 @@
                         <div class="card-block">
                             <h2>Abstract</h2>
                             <div class="row">
-                                <div class="col-md-4">
+                                <div>
                                     <p><img loading="lazy" src="./assets/image1.png" class="img-responsive" alt="Point cloud input for mesh conversion">
                                     </p>
                                 </div>
-                                <div class="col-md-8">
+                                <div>
 
                                     <p>Our goal for this project is to create a program that is capable of taking in a
                                         .ply file of
@@ -1153,24 +1083,24 @@
                         style="; visibility: visible;  -webkit-transform: translateY(0) scale(1); opacity: 1;transform: translateY(0) scale(1); opacity: 1;-webkit-transition: -webkit-transform 0.5s cubic-bezier(0.6, 0.2, 0.1, 1) 0s, opacity 0.5s cubic-bezier(0.6, 0.2, 0.1, 1) 0s; transition: transform 0.5s cubic-bezier(0.6, 0.2, 0.1, 1) 0s, opacity 0.5s cubic-bezier(0.6, 0.2, 0.1, 1) 0s; ">
                         <div class="card-block">
                             <h2>Results</h2>
-                            <div id="carousel-example-generic" class="carousel slide" data-ride="carousel">
+                            <div>
 
 
                                 <!-- Wrapper for slides -->
-                                <div class="carousel-inner" role="listbox">
-                                    <div class="item">
+                                <div>
+                                    <div>
                                         <img loading="lazy" src="./assets/image3.png" class="img-responsive"
                                             alt="Intended result of converting point cloud to mesh">
                                         </div>
                                     </div>
 
-                                    <div class="item active">
+                                    <div>
                                         <img loading="lazy" src="./assets/image4.png" class="img-responsive"
                                             alt="Part of a pointcloud rendered">
                                         </div>
                                     </div>
 
-                                    <div class="item">
+                                    <div>
                                         <img loading="lazy" src="./assets/image5.png" class="img-responsive"
                                             alt="Terminal output while running the Ball Pivot Algorithm"
                                         </div>
@@ -1186,7 +1116,7 @@
                         <div class="card-block">
                             <h2>References</h2>
                             <div class="row">
-                                <div class="col-md-4">
+                                <div>
                                     <div class="education-experience">
                                         <h3 class="h5 date-title"><a
                                                 href="https://lidarwidgets.com/samples/bpa_tvcg.pdf"
@@ -1195,21 +1125,21 @@
                                     </div>
 
                                 </div>
-                                <div class="col-md-4">
+                                <div>
                                     <div class="education-experience">
                                         <h3 class="h5 date-title"><a href="https://graphics.stanford.edu/data/3Dscanrep/"
                                                 title="Create professionnal website">Stanford Point Cloud Repository</a>
                                         </h3>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div>
                                     <div class="education-experience">
                                         <h3 class="h5 date-title"><a href="https://threejs.org/editor/"
                                                 title="Create professionnal website">ThreeJS</a></h3>
                                     </div>
                                 </div>
 
-                                <div class="col-md-4">
+                                <div>
                                     <div class="education-experience">
                                         <h3 class="h5 date-title"><a href="https://www.youtube.com/watch?v=7vGeC2Gqlro"
                                                 title="Create professionnal website">Project Submission Video</a>
@@ -1229,28 +1159,28 @@
                                 project, and were
                                 contributing intellectually to the code.</p>
                             <div class="row">
-                                <div class="col-md-4">
+                                <div>
                                     <div class="education-experience">
                                         <h3 class="h5 date-title">Mickey Matiss: </h3>
                                         <p>Wrote the majority of the code for the point cloud manipulation and
                                             contributed heavily to the Ball Point Algorithm implementation.</p>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div>
                                     <div class="education-experience">
                                         <h3 class="h5 date-title">Brian Fu: </h3>
                                         <p>Wrote the majority of the coding for the .ply file parsing and contributed
                                             heavily to the Ball Point Algorithm.</p>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div>
                                     <div class="education-experience">
                                         <h3 class="h5 date-title">Jordan Knox</h3>
                                         <p>Wrote and formatted all of the websites, videos, and presentations. Also
                                             contributed to integrating the different parts</p>
                                     </div>
                                 </div>
-                                <div class="col-md-4">
+                                <div>
                                     <div class="education-experience">
                                         <h3 class="h5 date-title">Kendall Choy</h3>
                                         <p>Majority of the debugging and wrote the slides for the milestone powerpoint
