@@ -1,0 +1,8 @@
+{
+  "name": "brianfu9-github-io",
+  "compatibility_date": "2027-01-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
