@@ -9,25 +9,53 @@
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#000000">
   <meta name="description"
-    content="Computer Science Major in the Class of 2021 at the University of California, Berkeley" />
+    content="Brian Fu — Senior Software Engineer at Lacework (Fortinet) in the San Francisco Bay Area. Computer Science, University of California, Berkeley." />
   <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Brian Fu">
-  <meta property="og:description" content="Computer Science Major in the Class of 2021 at the University of California, Berkeley">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://brianfu.me">
+  <link rel="canonical" href="https://brianfu.me/">
+  <meta property="og:title" content="Brian Fu — Senior Software Engineer">
+  <meta property="og:description" content="Senior Software Engineer at Lacework (Fortinet), San Francisco Bay Area. UC Berkeley Computer Science.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://brianfu.me/">
   <meta property="og:image" content="https://brianfu.me/assets/images/brian_web.png">
+  <meta property="og:image:alt" content="Brian Fu">
+  <meta property="profile:first_name" content="Brian">
+  <meta property="profile:last_name" content="Fu">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Brian Fu — Senior Software Engineer">
+  <meta name="twitter:description" content="Senior Software Engineer at Lacework (Fortinet), San Francisco Bay Area. UC Berkeley Computer Science.">
+  <meta name="twitter:image" content="https://brianfu.me/assets/images/brian_web.png">
+  <meta name="twitter:image:alt" content="Brian Fu">
   <link rel="apple-touch-icon" sizes="120x120" href="assets/icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="mask-icon" href="./assets/icons/safari-pinned-tab.svg" color="#5bbad5">
-  <title>Brian Fu</title>
+  <title>Brian Fu — Senior Software Engineer at Lacework (Fortinet)</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Brian Fu",
-    "url": "https://brianfu.me",
+    "url": "https://brianfu.me/",
+    "jobTitle": "Senior Software Engineer",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Lacework",
+      "parentOrganization": { "@type": "Organization", "name": "Fortinet" },
+      "startDate": "2022-03",
+      "description": "Present"
+    },
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "University of California, Berkeley"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "San Francisco Bay Area",
+      "addressRegion": "CA",
+      "addressCountry": "US"
+    },
+    "knowsAbout": ["Software Engineering", "Computer Science", "Cloud Security", "Distributed Systems", "Web Development"],
     "sameAs": [
       "https://github.com/brianfu9",
       "https://www.linkedin.com/in/brian-fu"
@@ -42,10 +70,13 @@
 </head>
 
 <body>
+  <noscript><p>Brian Fu — Senior Software Engineer at Lacework (Fortinet), Mar 2022–Present. UC Berkeley Computer Science. <a href="assets/documents/BrianFu_resume.pdf">Résumé</a> · <a href="/#projects">Projects</a> · <a href="mailto:brianfu9@gmail.com">Contact</a> · <a href="https://github.com/brianfu9">GitHub</a> · <a href="https://www.linkedin.com/in/brian-fu">LinkedIn</a></p></noscript>
   <div id="container">
     <div id="top">
       <img src="assets/images/brian_web.png" class="headshot" alt="Brian Fu">
       <h1 class="site-title">Brian Fu</h1>
+      <p>Senior Software Engineer at Lacework (Fortinet) — San Francisco Bay Area, Mar 2022–Present. UC Berkeley Computer Science.</p>
+      <p>user@brianfu.me:~$ <a href="assets/documents/BrianFu_resume.pdf" target="_blank" rel="noopener noreferrer">Résumé</a> · <a href="/#projects">Projects</a> · <a href="mailto:brianfu9@gmail.com">Contact</a></p>
       <pre aria-hidden="true">
  ____   _____   _____            _   _      ______  _    _ 
 |  _ \ |  __ \ |_   _|    /\    | \ | |    |  ____|| |  | |
@@ -57,7 +88,7 @@
     <output role="log" aria-live="polite"></output>
     <div id="input-line" class="input-line">
       <label class="prompt" for="cmdline"></label>
-      <div><input class="cmdline" type="text" autofocus /></div>
+      <div><input id="cmdline" class="cmdline" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" /></div>
     </div>
   </div>
   <script src="js/jquery.min.js"></script>
