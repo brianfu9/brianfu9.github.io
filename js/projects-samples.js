@@ -1,14 +1,14 @@
 (function () {
     'use strict';
     var STYLES = [
-        { id: 'ls', label: 'ls', blurb: 'TUI table — arrow keys, Enter opens' },
-        { id: 'grid', label: 'grid', blurb: 'Current card grid, refined' },
-        { id: 'find', label: 'find', blurb: 'Directory listing, expandable rows' },
-        { id: 'man', label: 'man', blurb: 'Editorial — featured + index' },
-        { id: 'log', label: 'log', blurb: 'cat projects.log — chronological' },
-        { id: 'tmux', label: 'tmux', blurb: 'Panes with a session status bar' }
+        { id: 'split', label: 'split', blurb: 'Master-detail — hover previews, click pins' },
+        { id: 'cards', label: 'cards', blurb: 'Image cards — 16:9, sans' },
+        { id: 'list', label: 'list', blurb: 'Image-free, approachable rows' },
+        { id: 'featured', label: 'featured', blurb: 'Hero + More projects index' },
+        { id: 'timeline', label: 'timeline', blurb: 'Numbered vertical timeline, image-free' },
+        { id: 'panes', label: 'panes', blurb: 'Two-column panes, image-free' }
     ];
-    var state = { style: 'ls', showAll: false, query: '', data: [] };
+    var state = { style: 'split', showAll: false, query: '', data: [] };
     var stage = document.getElementById('ps-stage');
     var tabsEl = document.getElementById('ps-tabs');
 
@@ -18,12 +18,25 @@
         });
     }
     function tags(p) { return p.tags || p.stack || []; }
+    function imgSrc(p) { return p.id ? 'assets/images/projects/' + p.id + '.webp' : (p.image || ''); }
     function links(p) {
         var out = [];
         if (p.live) out.push('<a href="' + esc(p.live) + '" target="_blank" rel="noopener noreferrer">live ↗</a>');
         if (p.source) out.push('<a href="' + esc(p.source) + '" target="_blank" rel="noopener noreferrer">source ↗</a>');
         return out.join(' ');
     }
+    function webp(p){ return 'assets/images/projects/' + (p.id||'') + '.webp'; }
+    function splitLinks(p){ var o=''; if(p.live) o+='<a href="'+esc(p.live)+'" target="_blank" rel="noopener noreferrer">Live ↗</a>'; if(p.source) o+='<a class="src" href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'; return o; }
+    function detailHTML(p){ return (p.id?'<img src="'+esc(webp(p))+'" onerror="this.onerror=null;this.src=\''+esc(p.image||'')+'\'" alt="'+esc(p.title)+'">':'')+'<div class="sp-detail-body sp-sans"><h3>'+esc(p.title)+'</h3>'+(p.subtitle?'<p class="sp-sub">'+esc(p.subtitle)+'</p>':'')+'<p>'+esc(p.description)+'</p>'+(tags(p).length?'<p class="sp-tags">'+esc(tags(p).join(' · '))+'</p>':'')+'<p class="sp-btns">'+splitLinks(p)+'</p></div>'; }
+    function webp(p){ return 'assets/images/projects/' + (p.id||'') + '.webp'; }
+    function splitLinks(p){ var o=''; if(p.live) o+='<a href="'+esc(p.live)+'" target="_blank" rel="noopener noreferrer">Live ↗</a>'; if(p.source) o+='<a class="src" href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'; return o; }
+    function detailHTML(p){ return (p.id?'<img src="'+esc(webp(p))+'" onerror="this.onerror=null;this.src=\''+esc(p.image||'')+'\'" alt="'+esc(p.title)+'">':'')+'<div class="sp-detail-body sp-sans"><h3>'+esc(p.title)+'</h3>'+(p.subtitle?'<p class="sp-sub">'+esc(p.subtitle)+'</p>':'')+'<p>'+esc(p.description)+'</p>'+(tags(p).length?'<p class="sp-tags">'+esc(tags(p).join(' · '))+'</p>':'')+'<p class="sp-btns">'+splitLinks(p)+'</p></div>'; }
+    function webp(p){ return 'assets/images/projects/' + (p.id||'') + '.webp'; }
+    function splitLinks(p){ var o=''; if(p.live) o+='<a href="'+esc(p.live)+'" target="_blank" rel="noopener noreferrer">Live ↗</a>'; if(p.source) o+='<a class="src" href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'; return o; }
+    function detailHTML(p){ return (p.id?'<img src="'+esc(webp(p))+'" onerror="this.onerror=null;this.src=\''+esc(p.image||'')+'\'" alt="'+esc(p.title)+'">':'')+'<div class="sp-detail-body sp-sans"><h3>'+esc(p.title)+'</h3>'+(p.subtitle?'<p class="sp-sub">'+esc(p.subtitle)+'</p>':'')+'<p>'+esc(p.description)+'</p>'+(tags(p).length?'<p class="sp-tags">'+esc(tags(p).join(' · '))+'</p>':'')+'<p class="sp-btns">'+splitLinks(p)+'</p></div>'; }
+    function webp(p){ return 'assets/images/projects/' + (p.id||'') + '.webp'; }
+    function splitLinks(p){ var o=''; if(p.live) o+='<a href="'+esc(p.live)+'" target="_blank" rel="noopener noreferrer">Live ↗</a>'; if(p.source) o+='<a class="src" href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'; return o; }
+    function detailHTML(p){ return (p.id?'<img src="'+esc(webp(p))+'" onerror="this.onerror=null;this.src=\''+esc(p.image||'')+'\'" alt="'+esc(p.title)+'">':'')+'<div class="sp-detail-body sp-sans"><h3>'+esc(p.title)+'</h3>'+(p.subtitle?'<p class="sp-sub">'+esc(p.subtitle)+'</p>':'')+'<p>'+esc(p.description)+'</p>'+(tags(p).length?'<p class="sp-tags">'+esc(tags(p).join(' · '))+'</p>':'')+'<p class="sp-btns">'+splitLinks(p)+'</p></div>'; }
     function filtered() {
         var q = state.query.trim().toLowerCase();
         if (!q) return state.data;
@@ -37,99 +50,87 @@
 
     /* ---------- renderers: one per style, same data ---------- */
     var R = {
-        ls: function (list) {
+        split: function (list) {
             var rows = list.map(function (p, i) {
-                return '<div class="ls-row' + (i === 0 ? ' sel' : '') + '" tabindex="0" data-live="' + esc(p.live || '') + '">' +
-                    '<span class="ls-name">' + esc(p.title) + '</span>' +
-                    '<span class="ls-sub">' + esc(p.subtitle || '') + '</span>' +
-                    '<span class="ls-stack">' + esc(tags(p).slice(0, 3).join(' · ')) + (tags(p).length > 3 ? ' …' : '') + '</span>' +
-                    '<span class="ls-links">' + links(p) + '</span></div>';
+                return '<button type="button" class="sp-row sp-sans' + (i===0?' sel':'') + '" data-idx="'+i+'" data-live="'+esc(p.live||'')+'" aria-pressed="'+(i===0)+'">' +
+                    '<h3>'+esc(p.title)+'</h3>' + (p.subtitle?'<span class="sp-sub">'+esc(p.subtitle)+'</span>':'') +
+                    '<span class="sp-tags">'+esc(tags(p).slice(0,2).join(' · '))+'</span></button>';
             }).join('');
-            return '<section class="tpl tpl-ls" aria-label="ls style">' +
-                '<p class="tpl-head">user@brianfu.me:~$ ls -la ~/projects <span class="tpl-count">' + list.length + ' entries</span></p>' +
-                '<div class="ls-table" role="listbox" aria-label="Projects">' + rows + '</div>' +
-                '<p class="tpl-foot"><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open live · <kbd>Tab</kbd> to links</p></section>';
+            var preloads = list.filter(function(p){return p.id;}).map(function(p){return '<link rel="preload" as="image" href="'+esc(webp(p))+'">';}).join('');
+            return '<section class="tpl tpl-split" aria-label="split style">'+preloads+'<p class="tpl-head">Projects <span class="tpl-count">'+list.length+' projects</span></p><div class="sp-wrap"><div class="sp-list" role="listbox" aria-label="Projects">'+rows+'</div><aside class="sp-detail" aria-live="polite" data-detail>'+detailHTML(list[0])+'</aside></div><p class="tpl-foot"><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open live · hover previews, click pins</p></section>';
         },
         grid: function (list) {
             var cards = list.map(function (p) {
-                return '<article class="g-card">' +
-                    (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy">' : '') +
-                    '<div class="g-body"><h3>' + esc(p.title) + '</h3>' +
-                    (p.subtitle ? '<p class="g-sub">' + esc(p.subtitle) + '</p>' : '') +
-                    '<p>' + esc(p.description) + '</p>' +
-                    (tags(p).length ? '<p class="g-tags">' + tags(p).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
-                    '<p class="g-links">' + links(p) + '</p></div></article>';
+                var src = imgSrc(p);
+                return '<article class="c-card">' +
+                    (src ? '<div class="c-media"><img src="' + esc(src) + '" alt="' + esc(p.title) + '" loading="eager" decoding="async">' +
+                        '<div class="c-overlay"><h3>' + esc(p.title) + '</h3>' +
+                        (p.subtitle ? '<p class="c-sub">' + esc(p.subtitle) + '</p>' : '') + '</div></div>' : '') +
+                    '<div class="c-body"><p>' + esc(p.description) + '</p>' +
+                    (tags(p).length ? '<p class="c-tags">' + tags(p).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
+                    '<p class="c-links">' + links(p) + '</p></div></article>';
             }).join('');
-            return '<section class="tpl tpl-grid" aria-label="grid style"><p class="tpl-head">projects <span class="tpl-count">' + list.length + ' entries</span></p>' +
-                '<div class="g-grid">' + cards + '</div></section>';
+            return '<section class="tpl tpl-cards" aria-label="cards style">' +
+                '<div class="c-grid">' + cards + '</div></section>';
         },
-        find: function (list) {
+        list: function (list) {
             var rows = list.map(function (p) {
-                return '<details class="f-row"><summary>' +
-                    '<span class="f-icon" aria-hidden="true">▸</span>' +
-                    '<span class="f-name">' + esc(p.title) + '</span>' +
-                    '<span class="f-sub">' + esc(p.subtitle || '') + '</span>' +
-                    '<span class="f-tags">' + esc(tags(p).slice(0, 2).join(' · ')) + '</span></summary>' +
-                    '<div class="f-detail"><p>' + esc(p.description) + '</p>' +
-                    (tags(p).length ? '<p class="f-tagline">' + esc(tags(p).join(' · ')) + '</p>' : '') +
-                    '<p>' + links(p) + '</p></div></details>';
+                var btns=''; if(p.live) btns+='<a class="live" href="'+esc(p.live)+'" target="_blank" rel="noopener noreferrer">View live ↗</a>'; if(p.source) btns+='<a href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">View source ↗</a>';
+                return '<article class="li-row"><h3>'+esc(p.title)+'</h3>'+(p.subtitle?'<p class="li-sub">'+esc(p.subtitle)+'</p>':'')+'<p>'+esc(p.description)+'</p>'+(tags(p).length?'<p class="li-tags">'+esc(tags(p).join(' · '))+'</p>':'')+'<p class="li-btns">'+btns+'</p></article>';
             }).join('');
-            return '<section class="tpl tpl-find" aria-label="find style">' +
-                '<p class="tpl-head">user@brianfu.me:~$ find ~/projects -type d <span class="tpl-count">' + list.length + ' entries</span></p>' +
-                '<p class="f-crumb">~/projects <span aria-hidden="true">/</span> <span class="f-crumb-here">all</span></p>' +
-                '<div class="f-list">' + rows + '</div></section>';
+            return '<section class="tpl tpl-list" aria-label="list style"><p class="tpl-head">Projects <span class="tpl-count">'+list.length+' projects</span></p><div class="li-list">'+rows+'</div></section>';
         },
         man: function (list) {
             if (!list.length) return '';
-            var f = list[0], rest = list.slice(1);
-            var hero = '<article class="m-hero">' +
-                (f.image ? '<img src="' + esc(f.image) + '" alt="' + esc(f.title) + '">' : '') +
-                '<div class="m-hero-body"><p class="m-kicker">featured · ' + esc(f.subtitle || '') + '</p>' +
-                '<h3>' + esc(f.title) + '</h3><p>' + esc(f.description) + '</p>' +
-                '<p class="m-tags">' + tags(f).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>' +
-                '<p>' + links(f) + '</p></div></article>';
-            var idx = rest.map(function (p, i) {
+            var f = list[0], rest = list.slice(1), src = imgSrc(f);
+            var hero = '<article class="feat-hero">' +
+                (src ? '<div class="feat-media"><img src="' + esc(src) + '" alt="' + esc(f.title) + '" loading="eager" decoding="async">' +
+                    '<div class="feat-overlay"><h3>' + esc(f.title) + '</h3>' +
+                    (f.subtitle ? '<p class="feat-sub">' + esc(f.subtitle) + '</p>' : '') + '</div></div>' : '') +
+                '<div class="feat-body"><p class="feat-kicker">Featured project</p>' +
+                '<p>' + esc(f.description) + '</p>' +
+                (tags(f).length ? '<p class="feat-tags">' + tags(f).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</p>' : '') +
+                '<p class="feat-links">' + links(f) + '</p></div></article>';
+            var idx = rest.map(function (p) {
                 return '<li><a href="' + esc(p.live || p.source || '#') + '" target="_blank" rel="noopener noreferrer">' +
-                    '<span class="m-num">' + String(i + 2).padStart(2, '0') + '</span>' +
-                    '<span class="m-title">' + esc(p.title) + '</span>' +
-                    '<span class="m-sub">' + esc(p.subtitle || '') + '</span></a></li>';
+                    '<span class="feat-title">' + esc(p.title) + '</span>' +
+                    (p.subtitle ? '<span class="feat-idx-sub">' + esc(p.subtitle) + '</span>' : '') + '</a></li>';
             }).join('');
-            return '<section class="tpl tpl-man" aria-label="man style">' + hero +
-                '<h4 class="m-index-head">also in this manual</h4><ol class="m-index">' + idx + '</ol></section>';
+            return '<section class="tpl feat" aria-label="featured style">' + hero +
+                (rest.length ? '<h4 class="feat-index-head">More projects</h4><ul class="feat-index">' + idx + '</ul>' : '') + '</section>';
         },
-        log: function (list) {
+        timeline: function (list) {
             var rows = list.map(function (p, i) {
-                return '<article class="l-entry">' +
-                    '<p class="l-meta"><span class="l-ts">[' + String(i + 1).padStart(2, '0') + ']</span> ' +
-                    '<span class="l-cmd">projects --show ' + esc(p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')) + '</span></p>' +
-                    '<h3>' + esc(p.title) + ' <span class="l-sub">' + esc(p.subtitle || '') + '</span></h3>' +
+                var href = p.live || p.source || '#';
+                return '<li class="tl-entry" data-num="' + (i + 1) + '">' +
+                    '<h3><a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + '</a></h3>' +
+                    (p.subtitle ? '<p class="tl-sub">' + esc(p.subtitle) + '</p>' : '') +
                     '<p>' + esc(p.description) + '</p>' +
-                    (tags(p).length ? '<p class="l-tags"># ' + esc(tags(p).join('  # ')) + '</p>' : '') +
-                    '<p>' + links(p) + '</p></article>';
+                    (tags(p).length ? '<ul class="tl-tags">' + tags(p).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+                    '<p class="tl-links">' + links(p) + '</p></li>';
             }).join('');
-            return '<section class="tpl tpl-log" aria-label="log style">' +
-                '<p class="tpl-head">user@brianfu.me:~$ cat ~/projects/projects.log <span class="tpl-count">' + list.length + ' entries</span></p>' +
-                '<div class="l-list">' + rows + '</div></section>';
+            return '<section class="tpl tpl-timeline" aria-label="timeline style">' +
+                '<p class="tpl-head">Projects, in order <span class="tpl-count">' + list.length + ' entries</span></p>' +
+                '<ol class="tl-list">' + rows + '</ol></section>';
         },
-        tmux: function (list) {
+        panes: function (list) {
             var panes = list.map(function (p, i) {
-                return '<article class="t-pane' + (i === 0 ? ' active' : '') + '">' +
-                    '<p class="t-pane-head"><span class="t-dot" aria-hidden="true">' + (i === 0 ? '●' : '○') + '</span> ' +
-                    esc(p.title) + ' <span class="t-pane-num">pane ' + (i + 1) + '</span></p>' +
-                    (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.title) + '" loading="lazy">' : '') +
-                    '<p class="t-sub">' + esc(p.subtitle || '') + '</p>' +
+                var href = p.live || p.source || '#';
+                return '<article class="pn-pane' + (i === 0 ? ' sel' : '') + '">' +
+                    '<h3><a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(p.title) + '</a></h3>' +
+                    (p.subtitle ? '<p class="pn-sub">' + esc(p.subtitle) + '</p>' : '') +
                     '<p>' + esc(p.description) + '</p>' +
-                    '<p class="t-links">' + links(p) + '</p></article>';
+                    (tags(p).length ? '<ul class="pn-tags">' + tags(p).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+                    '<p class="pn-links">' + links(p) + '</p></article>';
             }).join('');
-            return '<section class="tpl tpl-tmux" aria-label="tmux style">' +
-                '<p class="t-status"><span>projects</span><span class="t-status-mid">0:projects*  1:archive</span><span>14:32</span></p>' +
-                '<div class="t-grid">' + panes + '</div>' +
-                '<p class="tpl-foot"><kbd>Ctrl</kbd>+<kbd>b</kbd> <kbd>n</kbd> next pane · <kbd>Ctrl</kbd>+<kbd>b</kbd> <kbd>d</kbd> detach</p></section>';
+            return '<section class="tpl tpl-panes" aria-label="panes style">' +
+                '<p class="pn-status"><b>All projects</b><span>· ' + list.length + '</span></p>' +
+                '<div class="pn-grid">' + panes + '</div></section>';
         }
     };
 
     function render() {
-        var list = filtered();
+        var list = filtered(); state._split = list; state._split = list; state._split = list; state._split = list;
         var ids = state.showAll ? STYLES.map(function (s) { return s.id; }) : [state.style];
         if (!list.length) { stage.innerHTML = empty(); return; }
         stage.innerHTML = ids.map(function (id) {
@@ -167,29 +168,11 @@
         state.query = this.value; render();
     });
 
-    /* ls keyboard navigation: arrows move .sel, Enter opens live */
-    stage.addEventListener('keydown', function (e) {
-        var row = e.target.closest ? e.target.closest('.ls-row') : null;
-        if (!row) return;
-        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-            e.preventDefault();
-            var rows = Array.prototype.slice.call(stage.querySelectorAll('.ls-row'));
-            var i = rows.indexOf(row) + (e.key === 'ArrowDown' ? 1 : -1);
-            if (rows[i]) {
-                rows.forEach(function (r) { r.classList.remove('sel'); r.removeAttribute('tabindex'); });
-                rows[i].classList.add('sel'); rows[i].setAttribute('tabindex', '0'); rows[i].focus();
-            }
-        } else if (e.key === 'Enter' && row.getAttribute('data-live')) {
-            window.open(row.getAttribute('data-live'), '_blank', 'noopener');
-        }
-    });
-    stage.addEventListener('click', function (e) {
-        var row = e.target.closest ? e.target.closest('.ls-row') : null;
-        if (row && !e.target.closest('a')) {
-            stage.querySelectorAll('.ls-row').forEach(function (r) { r.classList.remove('sel'); });
-            row.classList.add('sel');
-        }
-    });
+    function spSelect(root, idx, pin){ var rows=Array.prototype.slice.call(root.querySelectorAll('.sp-row')); if(!rows[idx]) return; rows.forEach(function(r,i){ r.classList.toggle('sel', i===idx); r.setAttribute('aria-pressed', String(i===idx)); }); var d=root.querySelector('[data-detail]'); if(d) d.innerHTML=detailHTML(state._split[idx]); if(pin) root._pinned=idx; }
+    stage.addEventListener('mouseover', function(e){ var row=e.target.closest?e.target.closest('.sp-row'):null; if(!row) return; spSelect(row.closest('.tpl-split'), +row.getAttribute('data-idx'), false); });
+    stage.addEventListener('mouseleave', function(e){ var root=e.target.closest?e.target.closest('.tpl-split'):null; if(root && typeof root._pinned==='number') spSelect(root, root._pinned, false); }, true);
+    stage.addEventListener('keydown', function(e){ var row=e.target.closest?e.target.closest('.sp-row'):null; if(!row) return; var root=row.closest('.tpl-split'); var rows=Array.prototype.slice.call(root.querySelectorAll('.sp-row')); var i=rows.indexOf(row); if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); var n=i+(e.key==='ArrowDown'?1:-1); if(rows[n]){ spSelect(root,n,true); rows[n].focus(); } } else if(e.key==='Enter' && row.getAttribute('data-live')){ window.open(row.getAttribute('data-live'),'_blank','noopener'); } });
+    stage.addEventListener('click', function(e){ var row=e.target.closest?e.target.closest('.sp-row'):null; if(row && !e.target.closest('a')) spSelect(row.closest('.tpl-split'), +row.getAttribute('data-idx'), true); });
 
     fetch('projects.json').then(function (r) { return r.json(); })
         .then(function (d) { state.data = (d.projects || []).filter(function (p) { return p.title && p.description; }); render(); })
