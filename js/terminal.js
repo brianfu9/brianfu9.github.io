@@ -606,7 +606,7 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
 
     return {
         init: function (command) {
-            document.getElementById('top').insertAdjacentHTML('beforeEnd', '<p>Click "<a class="cmd-link" tabindex="0" role="button">about</a>" for more information or "<a class="cmd-link" tabindex="0" role="button">menu</a>" for a list of commands.  <a href="https://github.com/brianfu9" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style="color:#EDED65">' + ICON_GITHUB + '</a> <a href="https://www.linkedin.com/in/brian-fu/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="color:#EDED65">' + ICON_LINKEDIN + '</a></p>');
+            document.getElementById('top').insertAdjacentHTML('beforeEnd', '<p>Try <a class="cmd-link" tabindex="0" role="button">about</a>, <a class="cmd-link" tabindex="0" role="button">menu</a>, <a class="cmd-link" tabindex="0" role="button">resume</a>, or <a class="cmd-link" tabindex="0" role="button">projects</a>. <a href="https://github.com/brianfu9" target="_blank" rel="noopener noreferrer" aria-label="GitHub" style="color:#EDED65">' + ICON_GITHUB + '</a> <a href="https://www.linkedin.com/in/brian-fu/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="color:#EDED65">' + ICON_LINKEDIN + '</a></p>');
             term.triggerCommand(command);
         },
         triggerCommand: triggerCommand,
