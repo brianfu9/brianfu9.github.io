@@ -155,6 +155,12 @@
   margin-left: auto;
 }
 
+/* projects.json tiles (new renderer): title + image, tile-body layout above */
+.project-tile img.project-image { display: block; }
+.project-tile .tile-footer a { color: #42aaee; font-size: 11px; text-decoration: none; }
+.project-tile .tile-footer a:hover { color: #3b88bb; text-decoration: underline; }
+.archive-heading { color: #42F44B; font-size: 14px; margin: 18px 0 10px; }
+
 @media (max-width: 768px) {
   .projects-card {
     margin: 10px 5% 10px 5%;

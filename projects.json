@@ -1,0 +1,114 @@
+{
+  "$comment": "Single source of truth for the projects grid. 'projects' holds only complete entries (real description, tags and links). Unfinished flagships live in docs/brianfu-me/projects-drafts.json and are never rendered. html/projects.html is the fallback if this file fails to load.",
+  "updated": "2026-12-31",
+  "projects": [
+    {
+      "id": "sub-ar",
+      "title": "Sub-AR",
+      "subtitle": "HackMIT",
+      "status": "archived",
+      "flagship": false,
+      "description": "Generates subtitles in augmented reality that follow the people speaking utilizing multiple-microphone triangulation and facial detection.",
+      "tags": [
+        "Waveform Analysis",
+        "Python",
+        "Rev.ai",
+        "OpenCV2"
+      ],
+      "live": "https://devpost.com/software/subtitles-irl",
+      "source": "https://github.com/alexwyao/sub-AR",
+      "image": "./assets/images/subar.jpeg"
+    },
+    {
+      "id": "cs184",
+      "title": "CS 184",
+      "subtitle": "Foundations of Computer Graphics",
+      "status": "archived",
+      "flagship": false,
+      "description": "Implemented various rendering engines from physics simulations to ray tracing and shaders.",
+      "tags": [
+        "C#",
+        "Rendering",
+        "Berkeley",
+        "Coursework"
+      ],
+      "live": "https://brianfu.me/html/graphics",
+      "source": "",
+      "image": "./assets/images/cs184.png"
+    },
+    {
+      "id": "man-maps",
+      "title": "Man Maps",
+      "subtitle": "Minimal Navigation App",
+      "status": "archived",
+      "flagship": false,
+      "description": "A minimalist navigation platform that doesn't show you where your destination is, where you are, or anything in between. Man maps simply points you in the right direction and tells you how far you need to go.",
+      "tags": [
+        "Mobile",
+        "Android",
+        "Java",
+        "Geocoding"
+      ],
+      "live": "https://github.com/brianfu9/manmaps/releases",
+      "source": "https://github.com/brianfu9/manmaps",
+      "image": "./assets/images/map.png"
+    },
+    {
+      "id": "bear-faced",
+      "title": "Bear Faced",
+      "subtitle": "Cal Hacks",
+      "status": "archived",
+      "flagship": false,
+      "description": "Utilizes emotion detection and image labeling neural networks to paste an image of a bear's face with your emotion on your face.",
+      "tags": [
+        "Flask",
+        "Google Cloud Vision",
+        "Python",
+        "REST API",
+        "Pillow",
+        "Google CSE"
+      ],
+      "live": "https://www.hackerearth.com/challenges/hackathon/cal-hacks-50/dashboard/96567fd/submission/bear-faced/",
+      "source": "https://github.com/brianfu9/bearfaced",
+      "image": "./assets/images/bear.png"
+    },
+    {
+      "id": "grow-ai",
+      "title": "Grow.ai",
+      "subtitle": "Cannabis Grow Box",
+      "status": "archived",
+      "flagship": false,
+      "description": "Uplift the cannabis industry by providing insights to the health of every cannabis plant, removing the ambiguity of giving a plant what it needs, and radically improving the ecological impact that cannabis grow operations have on the planet.",
+      "tags": [
+        "Start-Up",
+        "Electron",
+        "Cordova",
+        "Javascript",
+        "Machine Learning",
+        "Computer Vision",
+        "Rekognition"
+      ],
+      "live": "https://github.com/grow-ai/KM-1",
+      "source": "https://github.com/grow-ai/KM-1",
+      "image": "./assets/images/grow.jpeg"
+    },
+    {
+      "id": "kinesis-ai",
+      "title": "Kinesis.ai",
+      "subtitle": "AI for physical rehabilitation",
+      "status": "archived",
+      "flagship": false,
+      "description": "Uses computer vision to accurately identify body movements and exercises performed by patients in real-time. An early-stage start-up spun out of UC Berkeley in association with OST Switzerland.",
+      "tags": [
+        "Start-Up",
+        "Machine Learning",
+        "Manifold Learning",
+        "Computer Vision",
+        "Python"
+      ],
+      "live": "https://youtu.be/iFwAElI6CTI?t=3194",
+      "source": "https://github.com/brianfu9/DataX_general",
+      "image": "./assets/images/kinesis.png"
+    }
+  ]
+}
