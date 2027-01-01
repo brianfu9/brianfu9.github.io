@@ -29,3 +29,7 @@
 /assets/*.pdf
   ! Cache-Control
   Cache-Control: public, max-age=86400
+
+/projects-samples*
+  ! Cache-Control
+  Cache-Control: no-cache
