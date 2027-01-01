@@ -28,15 +28,6 @@
     function webp(p){ return 'assets/images/projects/' + (p.id||'') + '.webp'; }
     function splitLinks(p){ var o=''; if(p.live) o+='<a href="'+esc(p.live)+'" target="_blank" rel="noopener noreferrer">Live ↗</a>'; if(p.source) o+='<a class="src" href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'; return o; }
     function detailHTML(p){ return (p.id?'<img src="'+esc(webp(p))+'" onerror="this.onerror=null;this.src=\''+esc(p.image||'')+'\'" alt="'+esc(p.title)+'">':'')+'<div class="sp-detail-body sp-sans"><h3>'+esc(p.title)+'</h3>'+(p.subtitle?'<p class="sp-sub">'+esc(p.subtitle)+'</p>':'')+'<p>'+esc(p.description)+'</p>'+(tags(p).length?'<p class="sp-tags">'+esc(tags(p).join(' · '))+'</p>':'')+'<p class="sp-btns">'+splitLinks(p)+'</p></div>'; }
-    function webp(p){ return 'assets/images/projects/' + (p.id||'') + '.webp'; }
-    function splitLinks(p){ var o=''; if(p.live) o+='<a href="'+esc(p.live)+'" target="_blank" rel="noopener noreferrer">Live ↗</a>'; if(p.source) o+='<a class="src" href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'; return o; }
-    function detailHTML(p){ return (p.id?'<img src="'+esc(webp(p))+'" onerror="this.onerror=null;this.src=\''+esc(p.image||'')+'\'" alt="'+esc(p.title)+'">':'')+'<div class="sp-detail-body sp-sans"><h3>'+esc(p.title)+'</h3>'+(p.subtitle?'<p class="sp-sub">'+esc(p.subtitle)+'</p>':'')+'<p>'+esc(p.description)+'</p>'+(tags(p).length?'<p class="sp-tags">'+esc(tags(p).join(' · '))+'</p>':'')+'<p class="sp-btns">'+splitLinks(p)+'</p></div>'; }
-    function webp(p){ return 'assets/images/projects/' + (p.id||'') + '.webp'; }
-    function splitLinks(p){ var o=''; if(p.live) o+='<a href="'+esc(p.live)+'" target="_blank" rel="noopener noreferrer">Live ↗</a>'; if(p.source) o+='<a class="src" href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'; return o; }
-    function detailHTML(p){ return (p.id?'<img src="'+esc(webp(p))+'" onerror="this.onerror=null;this.src=\''+esc(p.image||'')+'\'" alt="'+esc(p.title)+'">':'')+'<div class="sp-detail-body sp-sans"><h3>'+esc(p.title)+'</h3>'+(p.subtitle?'<p class="sp-sub">'+esc(p.subtitle)+'</p>':'')+'<p>'+esc(p.description)+'</p>'+(tags(p).length?'<p class="sp-tags">'+esc(tags(p).join(' · '))+'</p>':'')+'<p class="sp-btns">'+splitLinks(p)+'</p></div>'; }
-    function webp(p){ return 'assets/images/projects/' + (p.id||'') + '.webp'; }
-    function splitLinks(p){ var o=''; if(p.live) o+='<a href="'+esc(p.live)+'" target="_blank" rel="noopener noreferrer">Live ↗</a>'; if(p.source) o+='<a class="src" href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">Source ↗</a>'; return o; }
-    function detailHTML(p){ return (p.id?'<img src="'+esc(webp(p))+'" onerror="this.onerror=null;this.src=\''+esc(p.image||'')+'\'" alt="'+esc(p.title)+'">':'')+'<div class="sp-detail-body sp-sans"><h3>'+esc(p.title)+'</h3>'+(p.subtitle?'<p class="sp-sub">'+esc(p.subtitle)+'</p>':'')+'<p>'+esc(p.description)+'</p>'+(tags(p).length?'<p class="sp-tags">'+esc(tags(p).join(' · '))+'</p>':'')+'<p class="sp-btns">'+splitLinks(p)+'</p></div>'; }
     function filtered() {
         var q = state.query.trim().toLowerCase();
         if (!q) return state.data;
@@ -59,7 +50,7 @@
             var preloads = list.filter(function(p){return p.id;}).map(function(p){return '<link rel="preload" as="image" href="'+esc(webp(p))+'">';}).join('');
             return '<section class="tpl tpl-split" aria-label="split style">'+preloads+'<p class="tpl-head">Projects <span class="tpl-count">'+list.length+' projects</span></p><div class="sp-wrap"><div class="sp-list" role="listbox" aria-label="Projects">'+rows+'</div><aside class="sp-detail" aria-live="polite" data-detail>'+detailHTML(list[0])+'</aside></div><p class="tpl-foot"><kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open live · hover previews, click pins</p></section>';
         },
-        grid: function (list) {
+        cards: function (list) {
             var cards = list.map(function (p) {
                 var src = imgSrc(p);
                 return '<article class="c-card">' +
@@ -80,7 +71,7 @@
             }).join('');
             return '<section class="tpl tpl-list" aria-label="list style"><p class="tpl-head">Projects <span class="tpl-count">'+list.length+' projects</span></p><div class="li-list">'+rows+'</div></section>';
         },
-        man: function (list) {
+        featured: function (list) {
             if (!list.length) return '';
             var f = list[0], rest = list.slice(1), src = imgSrc(f);
             var hero = '<article class="feat-hero">' +
@@ -130,7 +121,7 @@
     };
 
     function render() {
-        var list = filtered(); state._split = list; state._split = list; state._split = list; state._split = list;
+        var list = filtered(); state._split = list;
         var ids = state.showAll ? STYLES.map(function (s) { return s.id; }) : [state.style];
         if (!list.length) { stage.innerHTML = empty(); return; }
         stage.innerHTML = ids.map(function (id) {
