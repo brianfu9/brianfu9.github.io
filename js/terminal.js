@@ -31,7 +31,8 @@ function fallbackCopy(text) {
 
 var ipinfo;
 var ipinfoRequest = null;
-var TERMINAL_API_URL = 'https://m1s.dolphin-vector.ts.net';
+var TERMINAL_API_URL = 'https://chat.brianfu.me';
+function escapeHtml_(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
 // Inlined rather than pulled from a CDN so the page makes no third-party
 // requests. Icons: Font Awesome Free 5.15.3, CC BY 4.0
@@ -63,7 +64,7 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
     var output_ = document.querySelector(outputContainer);
 
     const CMDS_ = [
-        'about', 'clear', 'contact', 'github', 'menu', 'projects', 'resume'
+        'about', 'ask', 'clear', 'contact', 'github', 'menu', 'projects', 'resume'
     ];
 
     const CMDS_ADVANCED = [
@@ -186,16 +187,15 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
     }
 
     function processNewCommand_(e) {
-        if (e.keyCode == 9) { // tab
+        if (e.keyCode == 9 && !e.shiftKey) { // tab (leave Shift+Tab alone)
+            if (!this.value) return;
             e.preventDefault();
-
-            if (latest_command == this.value) {
+            if (latest_command == this.value && matches && matches.length) {
                 matches.push(matches.shift());
             } else {
                 matches = trie.getMatches(this.value);
             }
-
-            if (matches) {
+            if (matches && matches.length && matches[0] && matches[0]['cmd']) {
                 this.value = matches[0]['cmd'];
             } else {
                 this.value = this.value;
@@ -211,6 +211,7 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
             line.removeAttribute('id');
             line.classList.add('line');
             var input = line.querySelector('input.cmdline');
+            if (input) input.removeAttribute('id');
             input.autofocus = false;
             input.readOnly = true;
             output_.appendChild(line);
@@ -218,24 +219,25 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
             if (this.value.match(/['"`{}<>\\]/g)) {
                 output(`<p>this doesn't seem sanitary (ಠ_ಠ)</p>`);
                 scrollToBottom_();
+                this.value = '';
+                return;
             }
-
+            var cmd, args;
             if (this.value) {
                 history_[history_.length] = this.value;
                 histpos_ = history_.length;
             }
-
             if (this.value && this.value.trim()) {
-                var args = this.value.split(' ').filter(function (val, i) {
+                args = this.value.split(' ').filter(function (val, i) {
                     return val;
                 });
-                var cmd = args[0].toLowerCase();
+                cmd = args[0].toLowerCase();
                 args = args.splice(1); // Remove cmd from arg list.
                 if (cmd == 'cd') {
                     cmd = args[0]
                 }
             }
-            process_command(cmd, args)
+            if (cmd) process_command(cmd, args);
 
             scrollToBottom_();
             this.value = ''; // Clear/setup line for next input.
@@ -261,16 +263,16 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
             case 'about':
                 if (args[0] == '-t' || args[0] == '-terminal') {
                     output(
-                        `<p>So, you're interested in learing more about this website! 
+                        `<p>So, you're interested in learning more about this website! 
                         brianfu.me is an ongoing portfolio/personal website designed to emulate the feel of a computer terminal.
                         Try out the up and down arrow keys to navigate the commands history, tab for autocompletion, and clicking colored text for animated typing sequences.</p>`
                     )
                 } else {
                     output(
-                        `<p>Hello! I'm Brian Fu, a software engineer with a focus on cybersecurity, cloud infrastructure, and distributed systems.</p>
+                        `<p>Hello! I'm Brian Fu, Senior Software Engineer at Lacework (Fortinet), Mar 2022–Present, with a focus on cybersecurity, cloud infrastructure, and distributed systems.</p>
                         <p>
                         I've built scalable, secure systems at high-growth startups including AppDynamics and Lacework
-                        (acquired by Cisco and Fortinet) and am currently based in San Francisco${ipinfo && (ipinfo.district || ipinfo.city) ? ' but would love to visit ' + (ipinfo.district || ipinfo.city) : ''}.
+                        (acquired by Cisco and Fortinet) and am currently based in San Francisco${ipinfo && (ipinfo.district || ipinfo.city) ? ' but would love to visit ' + escapeHtml_(ipinfo.district || ipinfo.city) : ''}.
                         </p>
                         <p>
                         If you have recommendations for food, music, travel, or work please connect with me at
@@ -280,7 +282,6 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
                 }
                 break;
             case 'bearfaced':
-                window.open('https://bearfaced.brianfu.me', '_blank');
                 output(
                     `<p>ʕ •ᴥ•ʔ</br>Bear Faced is the CalHacks 2018 project by Brian Fu and Bryant Bettencourt. 
                     Uses facial and emotion detection to paste a picture of an emotive bear's face over the same emotion on your face. 
@@ -293,7 +294,6 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
                 buttonify();
                 break;
             case 'hangman':
-                window.open('https://hangman.brianfu.me', '_blank');
                 output(
                     `<p>Hangman is a school project exhibiting the use of Ruby and Heroku. 
                     Unfortunately, due to being a school project, the source code is not published.
@@ -358,7 +358,7 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
                         ipReady.always(() => {
                             if (ipinfo) {
                                 delete ipinfo.success;
-                                $(`#${pingId}`).html(JSON.stringify(ipinfo).slice(1, -1).replace(/,"/g, '<br>"').replace(/"/g, ' '));
+                                $(`#${pingId}`).html(escapeHtml_(JSON.stringify(ipinfo)).slice(7, -7).replace(/,&quot;/g, '<br>&quot;').replace(/&quot;/g, ' '));
                             } else {
                                 $(`#${pingId}`).html(`ping has been foiled by adblock!`);
                             }
@@ -370,7 +370,7 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
             case 'project':
             case 'projects':
             case 'portfolio':
-                proj = new Projects(output_);
+                proj = new Projects(output_, args);
                 output(`If you're interested in seeing more projects, please <a class="cmd-link" tabindex="0" role="button">contact</a> me or check out my <a class="cmd-link" tabindex="0" role="button">github</a>! `)
                 break;
             case 'resume':
@@ -382,7 +382,7 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
                 output(new Date());
                 break;
             case 'echo':
-                output(args.join(' '));
+                output(escapeHtml_(args.join(' ')));
                 break;
             case 'su':
                 var root = 'root';
@@ -390,7 +390,7 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
                 if (root.match(/[-[\]'"`{}()<>*+?%,\\^$|#]/g)) {
                     output(`<p>character not allowed.</p>`);
                 } else {
-                    $('#input-line .prompt').html(`[<span class="user">${root}</span>@brianfu.me] > `);
+                    $('#input-line .prompt').html(`[<span class="user">${escapeHtml_(root)}</span>@brianfu.me] > `);
                     user = root;
                     output_.insertAdjacentHTML('beforeEnd', `<div id="loading${history_.length}" style="width:90%;margin-left:40px;"></div>`);
                     if (prefersReducedMotion_()) {
@@ -432,12 +432,16 @@ var Terminal = Terminal || function (cmdLineContainer, outputContainer) {
                 </div></p>`);
                 buttonify();
                 break;
+            case 'ask':
+                askLLM_(cmd, args);
+                break;
             case 'rm':
                 output(`rm: Permission denied`);
                 break;
             default:
                 if (cmd) {
-                    askLLM_(cmd, args);
+                    var sug = trie.getMatches(cmd).filter(function (m) { return m['cmd'] && m['cmd'] !== cmd; }).slice(0, 3).map(function (m) { return m['cmd']; });
+                    output('<p>command not found: ' + escapeHtml_(cmd) + (sug.length ? '. did you mean ' + escapeHtml_(sug.join(', ')) + '?' : '.') + '</p>');
                 }
         }
     }
@@ -619,9 +623,12 @@ $(function () {
 
     // Initialize a new terminal object
     term = new Terminal('#input-line .cmdline', '#container output');
+    var HASH_ALLOWLIST = ['about', 'ask', 'portfolio', 'projects', 'resume', 'contact', 'menu', 'github'];
+    var hashCommand = null;
     if (window.location.hash) {
-        var command = window.location.hash;
-        term.init(command.slice(1));
-    } else term.init('welcome');
+        try { hashCommand = decodeURIComponent(window.location.hash.slice(1)); } catch (e) { hashCommand = null; }
+        if (!hashCommand || HASH_ALLOWLIST.indexOf(hashCommand.toLowerCase().split(' ')[0]) === -1) hashCommand = 'welcome';
+    }
+    term.init(hashCommand || 'welcome');
 
 });
